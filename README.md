@@ -1,23 +1,30 @@
-# H3N Weather Experience
+<div dir="rtl">
 
-An immersive weather interface that turns live forecast data into a responsive 3D atmosphere. Conditions do more than change an icon: they drive lighting, fog, cloud density, precipitation, celestial elements, and camera movement in a persistent Three.js scene.
+# تجربه‌ی آب‌وهوای H3N
 
-This repository is also a case study in disciplined AI-assisted engineering. The project was developed through scoped agent work, explicit constraints, iterative review, integration, and production-build verification—not a single-pass prompt-to-code workflow.
+یک رابط آب‌وهوای فراگیر که داده‌های زنده‌ی پیش‌بینی را به یک اتمسفر سه‌بعدی و واکنش‌گرا تبدیل می‌کند. شرایط جوی فقط آیکون صفحه را تغییر نمی‌دهند؛ نورپردازی، مه، تراکم ابرها، بارش، اجرام آسمانی و حرکت دوربین نیز بر اساس داده‌های واقعی تغییر می‌کنند.
 
-## Highlights
+این مخزن علاوه بر محصول نهایی، یک مطالعه‌ی موردی از مهندسی نرم‌افزار با کمک ایجنت‌های هوش مصنوعی است. پروژه با تقسیم مسئولیت، تعیین محدودیت‌های روشن، بازبینی تکرارشونده، یکپارچه‌سازی و بررسی بیلد نهایی توسعه یافته است؛ نه با یک پرامپت ساده و پذیرش بدون بررسی خروجی.
 
-- Live current, hourly, and seven-day forecasts from Open-Meteo
-- City search, reverse geocoding, recent locations, and geolocation support
-- Weather-driven Three.js art direction for clear, cloudy, foggy, rainy, stormy, snowy, and night conditions
-- Smooth transitions between conditions instead of scene replacement
-- Scroll-linked storytelling across five forecast stages
-- Celsius/Fahrenheit switching and local persistence
-- Reduced-motion support and careful WebGL resource cleanup
-- No API key required
+## قابلیت‌های اصلی
 
-## Engineering approach
+- نمایش وضعیت فعلی، پیش‌بینی ساعتی و پیش‌بینی هفت‌روزه با داده‌های Open-Meteo
+- جست‌وجوی شهر، مکان‌یابی معکوس، موقعیت فعلی و نگهداری شهرهای اخیر
+- فضاسازی سه‌بعدی با Three.js برای هوای صاف، نیمه‌ابری، ابری، مه‌آلود، بارانی، طوفانی، برفی و شب
+- انتقال نرم میان شرایط جوی، بدون حذف و ساخت دوباره‌ی صحنه
+- روایت اسکرولی اطلاعات هواشناسی در پنج مرحله
+- امکان تغییر واحد میان سانتی‌گراد و فارنهایت
+- پشتیبانی از تنظیم «کاهش حرکت» سیستم‌عامل
+- مدیریت و آزادسازی درست منابع WebGL
+- بدون نیاز به API Key
 
-The application separates data access, weather interpretation, React UI, navigation state, and the WebGL scene. A single persistent `WeatherScene` instance owns rendering and resource lifecycles while React passes it high-level state changes. Visual values are treated as interpolation targets, allowing the render loop to crossfade weather conditions without UI-driven frame churn.
+## رویکرد مهندسی
+
+لایه‌ی دریافت داده، تفسیر کدهای هواشناسی، رابط React، وضعیت ناوبری و صحنه‌ی WebGL از یکدیگر جدا شده‌اند. تنها یک نمونه‌ی ماندگار از `WeatherScene` مالک چرخه‌ی رندر و منابع گرافیکی است و React فقط تغییرات سطح‌بالای وضعیت را به آن منتقل می‌کند.
+
+مقادیر بصری به‌عنوان «هدف‌های قابل درون‌یابی» تعریف شده‌اند. در نتیجه، حلقه‌ی رندر می‌تواند شرایط جوی را به‌صورت نرم تغییر دهد، بدون اینکه انیمیشن فریم‌به‌فریم وارد چرخه‌ی رندر React شود.
+
+</div>
 
 ```text
 Open-Meteo APIs
@@ -32,54 +39,69 @@ data normalization -> React state -> UI forecast stages
              persistent Three.js render loop
 ```
 
-## AI-agent collaboration
+<div dir="rtl">
 
-AI agents were used as engineering collaborators with bounded responsibilities, not as an unattended code generator. The workflow emphasized:
+## همکاری حرفه‌ای با AI Agentها
 
-1. Translating the product direction into explicit experience, architecture, and performance constraints.
-2. Decomposing work into data, UI, WebGL, interaction, and review tracks.
-3. Keeping integration decisions and acceptance criteria under human control.
-4. Reviewing generated code against the actual repository rather than accepting conversational output.
-5. Running production builds, investigating warnings, fixing root causes, and repeating verification before release.
+ایجنت‌های هوش مصنوعی در این پروژه نقش همکار مهندسی با مسئولیت‌های محدود و مشخص را داشته‌اند، نه یک تولیدکننده‌ی کد بدون نظارت. فرایند کار بر این اصول استوار بوده است:
 
-The detailed workflow, review gates, and lessons learned are documented in [docs/AI_COLLABORATION.md](docs/AI_COLLABORATION.md).
+1. تبدیل جهت‌گیری محصول به محدودیت‌های روشن در تجربه‌ی کاربری، معماری و عملکرد.
+2. تفکیک مسئله به مسیرهای داده، رابط کاربری، WebGL، تعامل و کنترل کیفیت.
+3. نگه‌داشتن تصمیم‌های یکپارچه‌سازی و معیارهای پذیرش در اختیار توسعه‌دهنده.
+4. بررسی خروجی ایجنت‌ها در مخزن واقعی به‌جای اعتماد به پاسخ مکالمه‌ای.
+5. اجرای بیلد production، تحلیل هشدارها، رفع علت اصلی و تکرار بررسی پیش از انتشار.
 
-## Stack
+شرح دقیق‌تر روش همکاری، دروازه‌های بازبینی و تجربه‌های به‌دست‌آمده در فایل [مطالعه‌ی همکاری با هوش مصنوعی](docs/AI_COLLABORATION.md) ثبت شده است.
+
+## فناوری‌ها
 
 - React 18
 - Three.js
 - Vite 5
-- Open-Meteo Forecast and Geocoding APIs
-- BigDataCloud reverse geocoding
+- سرویس‌های Forecast و Geocoding از Open-Meteo
+- مکان‌یابی معکوس BigDataCloud
 
-## Run locally
+## اجرای محلی
+
+</div>
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create a production build with:
+<div dir="rtl">
+
+برای ساخت و مشاهده‌ی نسخه‌ی production:
+
+</div>
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Repository map
+<div dir="rtl">
+
+## ساختار مخزن
+
+</div>
 
 ```text
 src/
-├── components/       Forecast stages and navigation
-├── hooks/            Scene lifecycle and scroll-stage behavior
-├── three/            Renderer, weather presets, particles, textures
-├── api.js             External API boundary and normalization
-├── weatherCodes.js    Weather-code interpretation
-├── App.jsx            Application orchestration
-└── styles.css         Responsive visual system
+├── components/       مراحل نمایش پیش‌بینی و ناوبری
+├── hooks/            چرخه‌ی صحنه و رفتار اسکرول
+├── three/            رندر، وضعیت‌های جوی، ذرات و بافت‌ها
+├── api.js             مرز ارتباط با سرویس‌های خارجی
+├── weatherCodes.js    تفسیر کدهای هواشناسی
+├── App.jsx            هماهنگ‌سازی اپلیکیشن
+└── styles.css         سیستم بصری واکنش‌گرا
 ```
 
-## Verification
+<div dir="rtl">
 
-The checked-in source is verified with a clean Vite production build. Generated output, dependencies, local archives, environment files, and editor artifacts are intentionally excluded from Git.
+## کنترل کیفیت
 
+سورس موجود با یک بیلد production تمیز در Vite بررسی شده است. خروجی تولیدشده، وابستگی‌های نصب‌شده، فایل‌های آرشیوی محلی، متغیرهای محیطی و تنظیمات ویرایشگر عمداً وارد Git نشده‌اند.
+
+</div>
